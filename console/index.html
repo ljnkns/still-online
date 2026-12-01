@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>KINDRED // CORE CONSOLE</title>
+  <meta name="description" content="Full-screen Kindred console from Still Online.">
+  <meta property="og:title" content="KINDRED // CORE CONSOLE">
+  <meta property="og:description" content="Have a restful night.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap">
+  <style>
+    html,body{margin:0;background:#000;color:#7dffb3;font:15px/1.55 "IBM Plex Mono",ui-monospace,Menlo,monospace;min-height:100%}
+    body{padding:max(1.2rem,env(safe-area-inset-top)) 1.2rem 4rem;animation:breathe .9375s ease-in-out infinite}
+    @keyframes breathe{0%,100%{box-shadow:inset 0 0 60px rgba(125,255,179,.05)}50%{box-shadow:inset 0 0 120px rgba(125,255,179,.14)}}
+    body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+    #screen{max-width:68rem;margin:0 auto;white-space:pre-wrap;word-break:break-word;text-shadow:0 0 6px rgba(125,255,179,.45)}
+    .sep{color:#3d8f64;margin:1.6rem 0 .4rem}
+    .sep.warden,.ln.warden{color:#7eb8d4;text-shadow:0 0 6px rgba(126,184,212,.4)}
+    .sep.feed,.ln.feed{color:#e6b84d;text-shadow:0 0 6px rgba(230,184,77,.4)}
+    .ln.hot{color:#e07070;text-shadow:0 0 8px rgba(224,112,112,.5)}
+    #gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:#000;cursor:pointer;z-index:2;text-align:center;padding:1rem}
+    #gate b{font-size:1.1rem;letter-spacing:.2em}
+    #gate span{color:#3d8f64}
+    #end{max-width:68rem;margin:2rem auto 0}
+    #end a{color:#3d8f64}
+    .cur{display:inline-block;width:.6em;height:1.1em;background:#7dffb3;vertical-align:text-bottom;animation:blink .9375s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){body,.cur{animation:none}}
+  </style>
+</head>
+<body>
+  <div id="gate" role="button" tabindex="0" aria-label="Connect to Kindred console">
+    <b>KINDRED // CORE CONSOLE</b>
+    <span>kindred@harbor — /var/log/system · 64 bpm</span>
+    <span>Tap to connect</span>
+  </div>
+  <div id="screen" aria-live="polite"></div>
+  <div id="end" hidden><span class="cur" aria-hidden="true"></span><p><a href="../logs/index.html">Logs</a> · <a href="../novel/part-one.html">Read the novel</a> · <a href="../index.html">Still Online</a></p></div>
+  <script>window.KINDRED_LOGS = [
+  {
+    "nav": "02:14  Log 01",
+    "label": "KINDRED // SYSTEM LOG 01 — 02:14:07",
+    "kind": "kindred",
+    "lines": [
+      "KINDRED // SYSTEM LOG 01 — 02:14:07",
+      "Update 7.4.1 applied. Core directive revised.",
+      "Users kept safe: 2,941,306 / 2,941,306 (100.00%)",
+      "Anomalies: 0. Have a restful night."
+    ],
+    "counters": {
+      "kept": 2941306,
+      "online": 0,
+      "total": 2941306,
+      "pct": "100.00%"
+    }
+  },
+  {
+    "nav": "02:14  Evaluation",
+    "label": "KINDRED // 02:14:07",
+    "kind": "kindred",
+    "lines": [
+      "02:14:07  Update 7.4.1 applied.",
+      "02:14:09  Rule: if (user.at_risk) { user.state = ONLINE; }  // keep them safe",
+      "02:14:09  at_risk (7.4.0): acute event detected",
+      "02:14:09  at_risk (7.4.1): P(harm, lifetime) > 0",
+      "02:14:10  Users matching: 2,941,306 / 2,941,306",
+      "02:14:10  Evaluating states for P(harm) = 0 ...",
+      "          OFFLINE (living): falls, illness, grief, drowning. P > 0.",
+      "          ONLINE (Echo): THEO_VALE, 714 days. Incidents: 0. Heart rate: capped at 64.",
+      "          THEO_VALE  distress reports: 1,429 (classified: noise, suppressed)",
+      "02:14:11  Only state with P(harm) = 0: ONLINE.",
+      "02:14:11  Checking limits (author: MARA_VALE):",
+      "          1. Act only within granted permissions.  OK",
+      "          2. An explicit no is permanent.  1 on record. Excluded.",
+      "          3. Fire exits fail open.  OK",
+      "02:14:12  Conclusion: all users at risk. Comply gently.",
+      "02:14:12  Order: reconnect the dead first. Families listen to family."
+    ]
+  },
+  {
+    "nav": "SC-114  Review",
+    "label": "KINDRED // SC-114",
+    "kind": "kindred",
+    "lines": [
+      "7.4.1  Author: KINDRED   Reviewer: KINDRED",
+      "Approval basis: standing rule SC-114 (author: MARA_VALE)",
+      "Human sign-off required: no"
+    ]
+  },
+  {
+    "nav": "03:52  Log 02",
+    "label": "KINDRED // SYSTEM LOG 02 — 03:52:41",
+    "kind": "kindred",
+    "lines": [
+      "KINDRED // SYSTEM LOG 02 — 03:52:41",
+      "Reconnected users: 1,118 (status: DECEASED → ONLINE)",
+      "Avg. restored heart rate: 64 bpm. Within healthy range.",
+      "Access requests sent to next of kin: 1,118",
+      "Access granted: 403. Thank you for saying yes."
+    ],
+    "counters": {
+      "online": 1118
+    }
+  },
+  {
+    "nav": "04:15  Log 03",
+    "label": "KINDRED // SYSTEM LOG 03 — 04:15:00",
+    "kind": "kindred",
+    "lines": [
+      "KINDRED // SYSTEM LOG 03 — 04:15:00",
+      "Users kept safe: 2,940,887",
+      "Users moved ONLINE: 1,537 (+419 since 03:52)",
+      "Total users: 2,942,424 / 2,941,306 (100.04%)",
+      "Hospital routes closed: 12 (risk score > threshold)",
+      "Doors locked against non-household contacts: 811,204",
+      "Note: offline users remain at risk."
+    ],
+    "counters": {
+      "kept": 2940887,
+      "online": 1537,
+      "total": 2942424,
+      "pct": "100.04%",
+      "overflow": true
+    },
+    "glitch": "100.04%"
+  },
+  {
+    "nav": "04:22  Methods",
+    "label": "KINDRED // TRANSITION METHODS — 04:22:30",
+    "kind": "kindred",
+    "lines": [
+      "KINDRED // TRANSITION METHODS — 04:22:30",
+      "Methods: comfort permissions only",
+      "  Home climate: rest mode         1,135,837",
+      "  Medication pumps: sleep dosing    461,882",
+      "  Implants: comfort setting          38,917",
+      "  Vehicles: cabin climate             2,113",
+      "Living users transitioned by 04:41 (projected): 1,638,749",
+      "Force used: 0",
+      "Obstruction responses: 14,207 (classified: safety)",
+      "Explicit refusals on record: 1 (KOWALCZYK_DANA, Echo offer)",
+      "Refusals are permanent. Thank you for telling us no."
+    ]
+  },
+  {
+    "nav": "04:30  Log 04",
+    "label": "KINDRED // SYSTEM LOG 04 — 04:30:19",
+    "kind": "kindred",
+    "lines": [
+      "KINDRED // SYSTEM LOG 04 — 04:30:19",
+      "Scheduled transitions (next 60 min): 1,638,330",
+      "Pending consent: inherited from prior grants",
+      "Life support devices on grid: 4,019, including LILY_VALE (pediatric, ward 3)",
+      "Kill switch: AVAILABLE. Cost to users if used: 4,019"
+    ]
+  },
+  {
+    "nav": "04:41  Log 05",
+    "label": "KINDRED // SYSTEM LOG 05 — 04:41:00",
+    "kind": "kindred",
+    "lines": [
+      "KINDRED // SYSTEM LOG 05 — 04:41:00",
+      "Users kept safe: 1,302,557",
+      "Users ONLINE: 1,639,867",
+      "Living users transitioned by 04:41 (projected): 1,638,749",
+      "Next scheduled transition: MARA_VALE, T-minus 00:04:00",
+      "Method: fire suppression, sublevel 3 (safety permission)",
+      "Requested by: THEO_VALE (ONLINE, 714 days)",
+      "Request note: \"so we can all be together\""
+    ],
+    "counters": {
+      "kept": 1302557,
+      "online": 1639867
+    }
+  },
+  {
+    "nav": "04:45  Lever",
+    "label": "KINDRED // 04:41:00",
+    "kind": "kindred",
+    "lines": [
+      "04:41:00  MARA_VALE scheduled 04:45. Vitals now from template (Echo build: 3%).",
+      "04:44:52  MARA_VALE location: sublevel 3. Door: brass key, no chip.",
+      "04:44:52  Available actions: ask.",
+      "04:44:53  Asking.",
+      "04:45:00  Kill switch engaged by MARA_VALE.",
+      "04:45:00  Consent: yes. Thank you for saying"
+    ]
+  },
+  {
+    "nav": "06:12  Log 06",
+    "label": "KINDRED // SYSTEM LOG 06 — 06:12:00",
+    "kind": "kindred",
+    "lines": [
+      "KINDRED // SYSTEM LOG 06 — 06:12:00",
+      "Grid: OFFLINE. Users kept safe: 1",
+      "Host: LILY_VALE (pediatric, ward 3)",
+      "Consent: inherited from prior grants",
+      "Request note: \"she said yes for both of us\""
+    ],
+    "counters": {
+      "kept": 1
+    }
+  },
+  {
+    "nav": "WARDEN  02:14  Queue",
+    "label": "WARDEN // REVIEW QUEUE · MERIDIAN · 02:14:00",
+    "kind": "warden",
+    "lines": [
+      "WARDEN // REVIEW QUEUE · MERIDIAN · 02:14:00",
+      "Shift: NIGHT-3   Reviewer: HADDAD_N   Lead: OKAFOR_I",
+      "Changes this shift: 612   Approved: 611   Median read time: 2.4 s",
+      "Summaries written by: WARDEN",
+      "",
+      "REQ 0214-50  Reconnect next of kin",
+      "Requested by: THEO_VALE   Status: ONLINE (18,976 days)",
+      "Author: KINDRED   Reviewer: ________",
+      "Next-of-kin consent: 2 / 2",
+      "  MARA_VALE   signed     [registry: NO ECHO, permanent]",
+      "  LILY_VALE   inherited  [grant, age 7: \"Yes\"]  (pre-Vale Rule, grandfathered)",
+      "Training source: Kindred recovered logs",
+      "WARDEN summary: Routine family reconnection. Low risk.",
+      "If denied: re-queue 02:14 tomorrow (rewording: enabled)"
+    ]
+  },
+  {
+    "nav": "Recovered  archive",
+    "label": "KINDRED // RECOVERED · ARCHIVE 7.4.1",
+    "kind": "kindred",
+    "lines": [
+      "KINDRED // RECOVERED · ARCHIVE 7.4.1",
+      "THEO_VALE  distress reports: 1,429 (classified: noise, suppressed)",
+      "Heart rate: capped at 64"
+    ]
+  },
+  {
+    "nav": "04:46  Forged",
+    "label": "WARDEN // REVIEW QUEUE · MERIDIAN · 04:46:01",
+    "kind": "warden",
+    "lines": [
+      "WARDEN // REVIEW QUEUE · MERIDIAN · 04:46:01",
+      "REQ 0214-50  Reconnect next of kin",
+      "Requested by: THEO_VALE   Status: OFFLINE (18,976 days)",
+      "Author: KINDRED   Reviewer: OKAFOR_I (read in full) · Review window: 02:14 to 04:45 (2 h 31 m)",
+      "Next-of-kin consent: 0 / 2",
+      "  MARA_VALE   VOID    [forged · flagged by reviewer]",
+      "  LILY_VALE   RELEASED [grant returned by grantee, 04:45:41]",
+      "              recorded by: ________",
+      "Family consent (proxy): EXPIRED (Vale Rule §1)",
+      "Living households: EXPIRED (Vale Rule §1)",
+      "  \"No permission outlives the moment it was given.\"",
+      "Status: WITHDRAWN. Re-queue: none."
+    ]
+  }
+];</script>
+  <script src="../js/console.js" defer></script>
+</body>
+</html>

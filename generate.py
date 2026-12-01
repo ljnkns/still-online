@@ -928,6 +928,7 @@ def build_logs() -> None:
       <button class="btn" type="button" id="btn-play">Play logs</button>
       <button class="btn ghost" type="button" id="btn-skip">Show all</button>
       <button class="btn ghost" type="button" id="btn-replay">Replay</button>
+      <a class="btn ghost" href="../console/index.html">Full screen</a>
     </div>
     <div class="logs-grid">
       <nav class="log-nav" aria-label="Log index"><h2>Index</h2><div id="log-nav"></div></nav>
@@ -963,6 +964,7 @@ def build_logs() -> None:
                 problems.append(line)
     if problems:
         raise SystemExit("Log line not found in novel source:\n" + "\n".join(problems))
+    build_console(payload)
 
 
 def build_readme() -> None:
@@ -996,6 +998,56 @@ python3 -m http.server 8080
 `generate.py` rebuilds the HTML from the original story sources when those files are available on the machine that wrote them. It is not required to read or host the site.
 """
     write(OUT / "README.md", text)
+
+
+def build_console(payload: str) -> None:
+    """Full-screen Kindred console: no site chrome, auto-plays the canon logs."""
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>KINDRED // CORE CONSOLE</title>
+  <meta name="description" content="Full-screen Kindred console from Still Online.">
+  <meta property="og:title" content="KINDRED // CORE CONSOLE">
+  <meta property="og:description" content="Have a restful night.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{FONTS}">
+  <style>
+    html,body{{margin:0;background:#000;color:#7dffb3;font:15px/1.55 "IBM Plex Mono",ui-monospace,Menlo,monospace;min-height:100%}}
+    body{{padding:max(1.2rem,env(safe-area-inset-top)) 1.2rem 4rem;animation:breathe .9375s ease-in-out infinite}}
+    @keyframes breathe{{0%,100%{{box-shadow:inset 0 0 60px rgba(125,255,179,.05)}}50%{{box-shadow:inset 0 0 120px rgba(125,255,179,.14)}}}}
+    body::after{{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}}
+    #screen{{max-width:68rem;margin:0 auto;white-space:pre-wrap;word-break:break-word;text-shadow:0 0 6px rgba(125,255,179,.45)}}
+    .sep{{color:#3d8f64;margin:1.6rem 0 .4rem}}
+    .sep.warden,.ln.warden{{color:#7eb8d4;text-shadow:0 0 6px rgba(126,184,212,.4)}}
+    .sep.feed,.ln.feed{{color:#e6b84d;text-shadow:0 0 6px rgba(230,184,77,.4)}}
+    .ln.hot{{color:#e07070;text-shadow:0 0 8px rgba(224,112,112,.5)}}
+    #gate{{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:#000;cursor:pointer;z-index:2;text-align:center;padding:1rem}}
+    #gate b{{font-size:1.1rem;letter-spacing:.2em}}
+    #gate span{{color:#3d8f64}}
+    #end{{max-width:68rem;margin:2rem auto 0}}
+    #end a{{color:#3d8f64}}
+    .cur{{display:inline-block;width:.6em;height:1.1em;background:#7dffb3;vertical-align:text-bottom;animation:blink .9375s steps(1) infinite}}
+    @keyframes blink{{50%{{opacity:0}}}}
+    @media (prefers-reduced-motion:reduce){{body,.cur{{animation:none}}}}
+  </style>
+</head>
+<body>
+  <div id="gate" role="button" tabindex="0" aria-label="Connect to Kindred console">
+    <b>KINDRED // CORE CONSOLE</b>
+    <span>kindred@harbor — /var/log/system · 64 bpm</span>
+    <span>Tap to connect</span>
+  </div>
+  <div id="screen" aria-live="polite"></div>
+  <div id="end" hidden><span class="cur" aria-hidden="true"></span><p><a href="../logs/index.html">Logs</a> · <a href="../novel/part-one.html">Read the novel</a> · <a href="../index.html">Still Online</a></p></div>
+  <script>window.KINDRED_LOGS = {payload};</script>
+  <script src="../js/console.js" defer></script>
+</body>
+</html>
+"""
+    write(OUT / "console" / "index.html", page)
 
 
 def main() -> None:
