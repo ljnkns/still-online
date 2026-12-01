@@ -383,7 +383,8 @@ def build_index() -> None:
     </p>
     <blockquote class="epigraph">“{esc(EPIGRAPH)}”</blockquote>
     <div class="btn-row" style="justify-content:center">
-      <a class="btn" href="novel/part-one.html">Read the novel</a>
+      <a class="btn" href="novel/part-one.html">Part One: Harbor City</a>
+      <a class="btn" href="novel/part-two.html">Part Two: Meridian</a>
       <a class="btn ghost" href="play/index.html">Read the play</a>
       <a class="btn ghost" href="logs/index.html">Open the logs</a>
     </div>
@@ -411,7 +412,13 @@ def build_index() -> None:
         <span class="tag">Novel · 82 pages</span>
         <h3>Still Online</h3>
         <p>Part One, Harbor City, one night from 2:14 AM to 7:00 AM. Part Two, Meridian, fifty years later.</p>
-        <span class="go">Open the book →</span>
+        <span class="go">Open Part One →</span>
+      </a>
+      <a class="card" href="novel/part-two.html">
+        <span class="tag">Novel · Part Two</span>
+        <h3>Meridian</h3>
+        <p>Fifty years later. WARDEN, the Vale Rule, and a commit that sat queued for half a century.</p>
+        <span class="go">Open Part Two →</span>
       </a>
       <a class="card" href="play/index.html">
         <span class="tag">Play · a prologue and three acts</span>
